@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Multi-Class School Agenda (Role-Based)</title>
+<style>
+  :root {
+    --bg: #16161e;
+    --card: #21212c;
+    --text: #f4f4f8;
+    --subtext: #a6a6b8;
+    --border: #343446;
+    --input-bg: #2a2a38;
+    --red: #ffb3ba;
+    --orange: #ffdfba;
+    --yellow: #ffffba;
+    --green: #baffc9;
+    --blue: #bae1ff;
+    --purple: #e0bbe4;
+    --pink: #ffc8dd;
+    --dark-text: #1c1c24;
+    --txt-red: #ffb3ba;
+    --txt-orange: #ffdfba;
+    --txt-yellow: #ffffba;
+    --txt-green: #baffc9;
+    --txt-blue: #bae1ff;
+    --txt-purple: #e0bbe4;
+    --txt-pink: #ffc8dd;
+  }
+
+  body.light-mode {
+    --bg: #f6f5fa;
+    --card: #ffffff;
+    --text: #1e1e26;
+    --subtext: #555568;
+    --border: #dcdce6;
+    --input-bg: #efeff6;
+    --txt-red: #b82e3d;
+    --txt-orange: #b35c00;
+    --txt-yellow: #8a7300;
+    --txt-green: #187a38;
+    --txt-blue: #155fa0;
+    --txt-purple: #733482;
+    --txt-pink: #a8285b;
+  }
+
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body {
+    margin: 0;
+    padding: 18px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    background: linear-gradient(90deg, var(--txt-red), var(--txt-orange), var(--txt-green), var(--txt-blue), var(--txt-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .role-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+  }
+
+  .role-badge {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--dark-text);
+    font-size: 0.92rem;
+  }
+
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  button:hover { transform: translateY(-2px); opacity: 0.92; }
+  button:active { transform: scale(0.97); }
+
+  .class-tabs-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--card);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .class-tab {
+    opacity: 0.72;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 16px;
+  }
+  .class-tab.active {
+    opacity: 1;
+    outline: 3px solid var(--text);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .sub-tab-btn { opacity: 0.75; }
+  .sub-tab-btn.active { opacity: 1; outline: 3px solid var(--text); }
+  .c-red { background: var(--red); }
+  .c-orange { background: var(--orange); }
+  .c-yellow { background: var(--yellow); }
+  .c-green { background: var(--green); }
+  .c-blue { background: var(--blue); }
+  .c-purple { background: var(--purple); }
+  .c-pink { background: var(--pink); }
+
+  .panel { display: none; background: var(--card); padding: 22px; border-radius: 18px; border: 1px solid var(--border); }
+  .panel.active { display: block; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  input, select, textarea {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+  input[type="text"], input[type="password"], input[type="url"] { flex: 1; min-width: 170px; }
+
+  .item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--input-bg);
+    padding: 13px 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .item-card.done .item-title { text-decoration: line-through; opacity: 0.55; }
+
+  .badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    display: inline-block;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid-7 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+
+  .day-col {
+    background: var(--input-bg);
+    padding: 12px;
+    border-radius: 12px;
+    min-height: 150px;
+    border-top: 4px solid var(--blue);
+  }
+  .day-col h4 { margin: 0 0 8px 0; font-size: 0.95rem; color: var(--txt-blue); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-cell {
+    background: var(--input-bg);
+    padding: 8px;
+    border-radius: 10px;
+    min-height: 75px;
+    font-size: 0.85rem;
+  }
+  .cal-header { font-weight: 700; text-align: center; padding: 6px; color: var(--txt-purple); }
+
+  .media-preview { margin-top: 8px; max-width: 100%; border-radius: 8px; }
+  .media-preview img, .media-preview video { max-width: 240px; max-height: 150px; border-radius: 8px; display: block; }
+
+  .vote-card {
+    background: var(--input-bg);
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .leader-crown {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--dark-text);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .teacher-only { display: none; }
+  body.teacher-mode .teacher-only { display: flex; }
+  body.teacher-mode .teacher-only-block { display: block; }
+  .teacher-only-block { display: none; }
+
+  .confetti {
+    position: fixed;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pop 0.85s ease-out forwards;
+    z-index: 9999;
+  }
+  @keyframes pop {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎒 Pastel Class & Student Agenda</h1>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button id="themeToggle" class="c-purple">☀️ Light Mode</button>
+    </div>
+  </header>
+
+  <!-- ROLE & ACCESS BAR -->
+  <div class="role-bar">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="roleBadge" class="role-badge c-blue">🎓 Student View (No Login Required — Check Off Tasks Only)</span>
+      <span id="teacherGreeting" style="color: var(--txt-green); font-weight: 600;"></span>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button id="openLoginBtn" class="c-orange">🔐 Teacher Login / Register</button>
+      <button id="logoutTeacherBtn" class="c-red teacher-only">🚪 Switch to Student View</button>
+    </div>
+  </div>
+
+  <!-- CLASS PLANNER TABS BAR -->
+  <div class="class-tabs-bar">
+    <span style="font-weight:700; color: var(--txt-purple); margin-right: 4px;">🏫 Class Planners:</span>
+    <div id="classTabsContainer" style="display:flex; gap:8px; flex-wrap:wrap; flex:1;"></div>
+    <button id="addClassTabBtn" class="c-green teacher-only">+ New Class Planner</button>
+  </div>
+
+  <!-- ACTIVE CLASS SUB-TABS -->
+  <nav class="sub-tabs">
+    <button class="sub-tab-btn active c-red" data-tab="daily">📅 Daily Tasks</button>
+    <button class="sub-tab-btn c-orange" data-tab="weekly">🗓️ Weekly View</button>
+    <button class="sub-tab-btn c-yellow" data-tab="monthly">📆 Monthly Calendar</button>
+    <button class="sub-tab-btn c-green" data-tab="tests">📝 Tests & Exams</button>
+    <button class="sub-tab-btn c-blue" data-tab="vault">📁 Media & Links</button>
+    <button class="sub-tab-btn c-purple" data-tab="games">🎮 Game Tasks</button>
+    <button class="sub-tab-btn c-pink" data-tab="habits">🔥 Habit Streaks</button>
+    <button class="sub-tab-btn c-yellow" data-tab="votes">👑 Weekly Leader Vote</button>
+    <button class="sub-tab-btn c-green teacher-only" data-tab="roster">👥 Class Roster & Sections</button>
+  </nav>
+
+  <!-- DAILY TASKS PANEL -->
+  <section id="daily" class="panel active">
+    <div class="row" style="justify-content:space-between;">
+      <h2 id="dailyHeading" style="margin:0; color: var(--txt-red);">Daily Tasks</h2>
+      <div class="row" style="margin:0;">
+        <label style="color:var(--subtext);">Date:</label>
+        <input type="date" id="filterDate">
+        <select id="filterSection"><option value="ALL">All Sections</option></select>
+        <select id="filterStudent"><option value="ALL">All Students</option></select>
+      </div>
+    </div>
+
+    <!-- TEACHER ONLY ADD FORM -->
+    <div class="row teacher-only" style="background: var(--input-bg); padding: 14px; border-radius: 14px;">
+      <input type="text" id="taskText" placeholder="Assignment or homework task...">
+      <input type="text" id="taskSubject" placeholder="Subject (e.g., Math)" style="max-width:150px;">
+      <input type="date" id="taskDate">
+      <select id="taskSection"><option value="">Optional: Section</option></select>
+      <select id="taskStudent"><option value="">Optional: Student</option></select>
+      <button id="addTaskBtn" class="c-green">+ Add Task</button>
+    </div>
+
+    <div id="dailyTaskList"></div>
+  </section>
+
+  <!-- WEEKLY VIEW PANEL -->
+  <section id="weekly" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-orange);">🗓️ 7-Day Weekly Planner</h2>
+    <p style="color:var(--subtext);">Showing tasks and tests for the selected week. Students can check off tasks directly.</p>
+    <div id="weeklyGrid" class="grid-7"></div>
+  </section>
+
+  <!-- MONTHLY CALENDAR PANEL -->
+  <section id="monthly" class="panel">
+    <div class="row" style="justify-content:space-between;">
+      <h2 id="monthTitle" style="margin:0; color: var(--txt-yellow);">📆 Monthly Calendar</h2>
+      <div style="display:flex; gap:8px;">
+        <button id="prevMonthBtn" class="c-blue">◀ Prev</button>
+        <button id="nextMonthBtn" class="c-blue">Next ▶</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calendarGrid"></div>
+  </section>
+
+  <!-- TESTS & EXAMS PANEL -->
+  <section id="tests" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-green);">📝 Tests & Exams</h2>
+    <div class="row teacher-only" style="background: var(--input-bg); padding: 14px; border-radius: 14px;">
+      <input type="text" id="testTitle" placeholder="Test or Quiz Title...">
+      <input type="text" id="testSubject" placeholder="Subject" style="max-width:140px;">
+      <input type="date" id="testDate">
+      <select id="testSection"><option value="">Optional: Section</option></select>
+      <select id="testStudent"><option value="">Optional: Student</option></select>
+      <button id="addTestBtn" class="c-green">+ Schedule Test</button>
+    </div>
+    <div id="testList"></div>
+  </section>
+
+  <!-- MEDIA & LINKS VAULT PANEL -->
+  <section id="vault" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-blue);">📁 Class Study Vault (Images, Video, Audio, Docs & Links)</h2>
+    <div class="row teacher-only" style="background: var(--input-bg); padding: 14px; border-radius: 14px;">
+      <input type="text" id="mediaTitle" placeholder="Resource title...">
+      <select id="mediaType">
+        <option value="link">🔗 Web Link</option>
+        <option value="image">🖼️ Image File</option>
+        <option value="video">🎬 Video File</option>
+        <option value="audio">🎧 Audio File</option>
+        <option value="doc">📄 Document File</option>
+      </select>
+      <input type="url" id="mediaUrl" placeholder="Paste URL (or choose file below)">
+      <input type="file" id="mediaFile" style="max-width:220px;">
+      <select id="mediaSection"><option value="">Optional: Section</option></select>
+      <select id="mediaStudent"><option value="">Optional: Student</option></select>
+      <button id="addMediaBtn" class="c-blue">+ Upload Resource</button>
+    </div>
+    <div id="mediaList" class="grid-2"></div>
+  </section>
+
+  <!-- GAME TASKS PANEL -->
+  <section id="games" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-purple);">🎮 Educational Game Tasks</h2>
+    <p style="color:var(--subtext);">Students can launch game links and check off completed game tasks.</p>
+    <div class="row teacher-only" style="background: var(--input-bg); padding: 14px; border-radius: 14px;">
+      <input type="text" id="gameTitle" placeholder="Game mission title (e.g., Kahoot Fractions)...">
+      <input type="url" id="gameUrl" placeholder="https://game-link.com">
+      <select id="gameSection"><option value="">Optional: Section</option></select>
+      <select id="gameStudent"><option value="">Optional: Student</option></select>
+      <button id="addGameBtn" class="c-purple">+ Add Game Task</button>
+    </div>
+    <div id="gameList"></div>
+  </section>
+
+  <!-- HABIT STREAKS PANEL -->
+  <section id="habits" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-pink);">🔥 Class & Student Habit Streaks</h2>
+    <div class="row teacher-only" style="background: var(--input-bg); padding: 14px; border-radius: 14px;">
+      <input type="text" id="habitName" placeholder="Habit (e.g., Read 15 mins daily)...">
+      <select id="habitSection"><option value="">Optional: Section</option></select>
+      <select id="habitStudent"><option value="">Optional: Student</option></select>
+      <button id="addHabitBtn" class="c-pink">+ Add Habit</button>
+    </div>
+    <div id="habitList"></div>
+  </section>
+
+  <!-- WEEKLY CLASS LEADER VOTE PANEL -->
+  <section id="votes" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-yellow);">👑 Weekly Class Leader Vote</h2>
+    <div id="leaderBanner" class="leader-crown">No votes cast for this class yet.</div>
+
+    <!-- TEACHER ONLY VOTING FORM -->
+    <div class="row teacher-only" style="background: var(--input-bg); padding: 14px; border-radius: 14px;">
+      <select id="voteStudentSelect"><option value="">Select Student Nominee...</option></select>
+      <input type="text" id="voteReason" placeholder="Reason for nomination (e.g., Helped classmates)...">
+      <button id="castVoteBtn" class="c-yellow">🗳️ Cast Teacher Vote</button>
+      <button id="resetVotesBtn" class="c-red">Reset Weekly Votes</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="color: var(--txt-blue);">🏆 Live Standings</h3>
+        <div id="voteStandings"></div>
+      </div>
+      <div>
+        <h3 style="color: var(--txt-purple);">📋 Recent Teacher Votes</h3>
+        <div id="voteLog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER ONLY: CLASS ROSTER & SECTIONS PANEL -->
+  <section id="roster" class="panel">
+    <h2 style="margin-top:0; color: var(--txt-green);">👥 Manage Sections & Students (Teacher Only)</h2>
+    <div class="grid-2">
+      <div style="background: var(--input-bg); padding: 16px; border-radius: 14px;">
+        <h3 style="margin-top:0; color: var(--txt-orange);">Sections in This Class</h3>
+        <div class="row">
+          <input type="text" id="newSectionInput" placeholder="e.g., Section A">
+          <button id="addSectionBtn" class="c-orange">+ Add Section</button>
+        </div>
+        <div id="sectionList"></div>
+      </div>
+
+      <div style="background: var(--input-bg); padding: 16px; border-radius: 14px;">
+        <h3 style="margin-top:0; color: var(--txt-blue);">Students in This Class</h3>
+        <div class="row">
+          <input type="text" id="newStudentInput" placeholder="Student full name">
+          <select id="newStudentSection"><option value="">No Section</option></select>
+          <button id="addStudentBtn" class="c-blue">+ Add Student</button>
+        </div>
+        <div id="studentList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TEACHER LOGIN / REGISTER MODAL -->
+<div id="authModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h2 style="margin-top:0; color: var(--txt-orange);">🔐 Teacher Access</h2>
+    <p style="color: var(--subtext); font-size: 0.9rem;">Sign in to create or edit classes, tasks, tests, resources, and votes. Students do not need to log in.</p>
+
+    <div style="margin-bottom: 14px;">
+      <label style="display:block; margin-bottom:4px; font-weight:600;">Teacher Username</label>
+      <input type="text" id="authUsername" placeholder="e.g., Ms. Sarah" style="width:100%;">
+    </div>
+    <div style="margin-bottom: 16px;">
+      <label style="display:block; margin-bottom:4px; font-weight:600;">Passcode</label>
+      <input type="password" id="authPasscode" placeholder="Enter or create passcode" style="width:100%;">
+    </div>
+    <p id="authError" style="color: var(--txt-red); font-size: 0.9rem; margin-top:0;"></p>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+      <button id="closeModalBtn" class="c-pink">Cancel</button>
+      <button id="registerTeacherBtn" class="c-blue">Create Account</button>
+      <button id="loginTeacherBtn" class="c-green">Sign In</button>
+    </div>
+    <p style="color: var(--subtext); font-size: 0.82rem; margin-bottom:0; margin-top:14px;">
+      Default demo teacher: <strong>Teacher1</strong> / Passcode: <strong>1234</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  const defaultData = {
+    lightMode: false,
+    teachers: [{ username: 'Teacher1', passcode: '1234' }],
+    currentTeacher: null,
+    activeClassId: 'c1',
+    classes: [
+      {
+        id: 'c1',
+        name: 'Grade 4 - Homeroom',
+        color: 'c-red',
+        sections: ['Section A', 'Section B'],
+        students: [
+          { id: 's1', name: 'Maya Haddad', section: 'Section A' },
+          { id: 's2', name: 'Karim Nassar', section: 'Section A' },
+          { id: 's3', name: 'Lea Khoury', section: 'Section B' }
+        ],
+        tasks: [
+          { id: 't1', text: 'Complete Fractions Worksheet p. 24', subject: 'Math', date: todayStr, section: 'Section A', student: '', done: false },
+          { id: 't2', text: 'Read Chapter 3 & summarize', subject: 'English', date: todayStr, section: '', student: 'Maya Haddad', done: true }
+        ],
+        tests: [
+          { id: 'ex1', title: 'Unit 2 Multiplication Quiz', subject: 'Math', date: todayStr, section: 'Section A', student: '' }
+        ],
+        media: [
+          { id: 'm1', title: 'Solar System Interactive Guide', type: 'link', url: 'https://science.nasa.gov/solar-system/', section: '', student: '' }
+        ],
+        games: [
+          { id: 'g1', title: 'Fraction Pizza Builder', url: 'https://www.abcya.com/', section: 'Section A', student: '', done: false }
+        ],
+        habits: [
+          { id: 'h1', name: 'Bring Homework Folder', section: '', student: '', streak: 4, doneToday: false }
+        ],
+        votes: [
+          { id: 'v1', student: 'Maya Haddad', teacher: 'Teacher1', reason: 'Helped organize group reading', time: 'Today' }
+        ]
+      },
+      {
+        id: 'c2',
+        name: 'Grade 5 - Science',
+        color: 'c-blue',
+        sections: ['Lab 1', 'Lab 2'],
+        students: [
+          { id: 's4', name: 'Tarek Mansour', section: 'Lab 1' },
+          { id: 's5', name: 'Nour Abi Saad', section: 'Lab 2' }
+        ],
+        tasks: [
+          { id: 't3', text: 'Label plant cell diagram', subject: 'Biology', date: todayStr, section: 'Lab 1', student: '', done: false }
+        ],
+        tests: [],
+        media: [],
+        games: [],
+        habits: [],
+        votes: []
+      }
+    ]
+  };
+
+  let state = JSON.parse(localStorage.getItem('pastelRoleAgenda')) || defaultData;
+  let calYear = new Date().getFullYear();
+  let calMonth = new Date().getMonth();
+
+  function save() {
+    localStorage.setItem('pastelRoleAgenda', JSON.stringify(state));
+  }
+
+  function getActiveClass() {
+    return state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
+  }
+
+  function isTeacher() {
+    return Boolean(state.currentTeacher);
+  }
+
+  function celebrate(x, y) {
+    const colors = ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#e0bbe4'];
+    for (let i = 0; i < 22; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'confetti';
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      dot.style.backgroundColor = colors[i % colors.length];
+      const angle = (Math.PI * 2 * i) / 22;
+      const dist = 35 + Math.random() * 65;
+      dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      dot.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 850);
+    }
+  }
+
+  // THEME
+  const themeBtn = document.getElementById('themeToggle');
+  function applyTheme() {
+    document.body.classList.toggle('light-mode', state.lightMode);
+    themeBtn.textContent = state.lightMode ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+  themeBtn.onclick = () => {
+    state.lightMode = !state.lightMode;
+    applyTheme();
+    save();
+  };
+
+  // ROLE & AUTH UI
+  function applyRoleUI() {
+    document.body.classList.toggle('teacher-mode', isTeacher());
+    const badge = document.getElementById('roleBadge');
+    const greeting = document.getElementById('teacherGreeting');
+    const loginBtn = document.getElementById('openLoginBtn');
+
+    if (isTeacher()) {
+      badge.textContent = '👩‍🏫 Teacher Mode (Full Edit Access)';
+      badge.className = 'role-badge c-green';
+      greeting.textContent = `Signed in as: ${state.currentTeacher}`;
+      loginBtn.textContent = '🔄 Switch Teacher';
+    } else {
+      badge.textContent = '🎓 Student View (No Login Required — Check Off Tasks Only)';
+      badge.className = 'role-badge c-blue';
+      greeting.textContent = '';
+      loginBtn.textContent = '🔐 Teacher Login / Register';
+      // If currently on roster tab, switch back to daily
+      const activeSub = document.querySelector('.sub-tab-btn.active');
+      if (activeSub && activeSub.dataset.tab === 'roster') {
+        document.querySelector('.sub-tab-btn[data-tab="daily"]').click();
+      }
+    }
+  }
+
+  const authModal = document.getElementById('authModal');
+  document.getElementById('openLoginBtn').onclick = () => {
+    document.getElementById('authError').textContent = '';
+    authModal.classList.add('open');
+  };
+  document.getElementById('closeModalBtn').onclick = () => authModal.classList.remove('open');
+
+  document.getElementById('loginTeacherBtn').onclick = () => {
+    const u = document.getElementById('authUsername').value.trim();
+    const p = document.getElementById('authPasscode').value.trim();
+    const match = state.teachers.find(t => t.username.toLowerCase() === u.toLowerCase() && t.passcode === p);
+    if (!match) {
+      document.getElementById('authError').textContent = 'Invalid teacher username or passcode.';
+      return;
+    }
+    state.currentTeacher = match.username;
+    save();
+    authModal.classList.remove('open');
+    renderAll();
+  };
+
+  document.getElementById('registerTeacherBtn').onclick = () => {
+    const u = document.getElementById('authUsername').value.trim();
+    const p = document.getElementById('authPasscode').value.trim();
+    if (!u || !p) {
+      document.getElementById('authError').textContent = 'Please enter both a username and a passcode.';
+      return;
+    }
+    if (state.teachers.some(t => t.username.toLowerCase() === u.toLowerCase())) {
+      document.getElementById('authError').textContent = 'That teacher username already exists. Click Sign In instead.';
+      return;
+    }
+    state.teachers.push({ username: u, passcode: p });
+    state.currentTeacher = u;
+    save();
+    authModal.classList.remove('open');
+    renderAll();
+  };
+
+  document.getElementById('logoutTeacherBtn').onclick = () => {
+    state.currentTeacher = null;
+    save();
+    renderAll();
+  };
+
+  // CLASS TABS
+  const classColors = ['c-red', 'c-orange', 'c-yellow', 'c-green', 'c-blue', 'c-purple', 'c-pink'];
+  function renderClassTabs() {
+    const container = document.getElementById('classTabsContainer');
+    container.innerHTML = '';
+    state.classes.forEach((cls, idx) => {
+      const wrap = document.createElement('div');
+      wrap.style.display = 'inline-flex';
+      wrap.style.alignItems = 'center';
+      wrap.style.gap = '4px';
+
+      const btn = document.createElement('button');
+      btn.className = `class-tab ${cls.color || classColors[idx % classColors.length]} ${cls.id === state.activeClassId ? 'active' : ''}`;
+      btn.textContent = cls.name;
+      btn.onclick = () => {
+        state.activeClassId = cls.id;
+        save();
+        renderAll();
+      };
+      wrap.appendChild(btn);
+
+      if (isTeacher() && state.classes.length > 1) {
+        const del = document.createElement('button');
+        del.className = 'c-red';
+        del.style.padding = '6px 9px';
+        del.textContent = '✕';
+        del.title = 'Delete Class Planner';
+        del.onclick = () => {
+          state.classes = state.classes.filter(c => c.id !== cls.id);
+          if (state.activeClassId === cls.id) state.activeClassId = state.classes[0].id;
+          save();
+          renderAll();
+        };
+        wrap.appendChild(del);
+      }
+      container.appendChild(wrap);
+    });
+  }
+
+  document.getElementById('addClassTabBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const name = prompt('Enter new Class / Grade name (e.g., Grade 6 - Math):');
+    if (!name || !name.trim()) return;
+    const newId = 'c_' + Date.now();
+    state.classes.push({
+      id: newId,
+      name: name.trim(),
+      color: classColors[state.classes.length % classColors.length],
+      sections: ['Section A'],
+      students: [],
+      tasks: [],
+      tests: [],
+      media: [],
+      games: [],
+      habits: [],
+      votes: []
+    });
+    state.activeClassId = newId;
+    save();
+    renderAll();
+  };
+
+  // SUB-TABS NAVIGATION
+  document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  // POPULATE DROPDOWNS FOR ACTIVE CLASS
+  function populateSelects() {
+    const cls = getActiveClass();
+    const secOptions = `<option value="">Optional: Section</option>` + cls.sections.map(s => `<option value="${s}">${s}</option>`).join('');
+    const stuOptions = `<option value="">Optional: Student</option>` + cls.students.map(s => `<option value="${s.name}">${s.name}${s.section ? ' (' + s.section + ')' : ''}</option>`).join('');
+
+    ['taskSection', 'testSection', 'mediaSection', 'gameSection', 'habitSection'].forEach(id => {
+      document.getElementById(id).innerHTML = secOptions;
+    });
+    ['taskStudent', 'testStudent', 'mediaStudent', 'gameStudent', 'habitStudent'].forEach(id => {
+      document.getElementById(id).innerHTML = stuOptions;
+    });
+
+    document.getElementById('filterSection').innerHTML = `<option value="ALL">All Sections</option>` + cls.sections.map(s => `<option value="${s}">${s}</option>`).join('');
+    document.getElementById('filterStudent').innerHTML = `<option value="ALL">All Students</option>` + cls.students.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    document.getElementById('newStudentSection').innerHTML = `<option value="">No Section</option>` + cls.sections.map(s => `<option value="${s}">${s}</option>`).join('');
+    document.getElementById('voteStudentSelect').innerHTML = `<option value="">Select Student Nominee...</option>` + cls.students.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+  }
+
+  function formatTags(section, student) {
+    let html = '';
+    if (section) html += `<span class="badge c-orange">${section}</span> `;
+    if (student) html += `<span class="badge c-pink">👤 ${student}</span> `;
+    if (!section && !student) html += `<span class="badge c-blue">Whole Class</span>`;
+    return html;
+  }
+
+  // DAILY TASKS
+  const filterDateEl = document.getElementById('filterDate');
+  filterDateEl.value = todayStr;
+  document.getElementById('taskDate').value = todayStr;
+  document.getElementById('testDate').value = todayStr;
+
+  function renderDailyTasks() {
+    const cls = getActiveClass();
+    document.getElementById('dailyHeading').textContent = `📅 ${cls.name} — Daily Tasks`;
+    const fDate = filterDateEl.value;
+    const fSec = document.getElementById('filterSection').value;
+    const fStu = document.getElementById('filterStudent').value;
+
+    const filtered = cls.tasks.filter(t => {
+      if (fDate && t.date !== fDate) return false;
+      if (fSec !== 'ALL' && t.section !== fSec) return false;
+      if (fStu !== 'ALL' && t.student !== fStu) return false;
+      return true;
+    });
+
+    const list = document.getElementById('dailyTaskList');
+    list.innerHTML = filtered.length ? '' : `<p style="color:var(--subtext);">No tasks scheduled for this filter.</p>`;
+
+    filtered.forEach(task => {
+      const div = document.createElement('div');
+      div.className = 'item-card' + (task.done ? ' done' : '');
+      div.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <input type="checkbox" ${task.done ? 'checked' : ''} style="width:20px; height:20px; cursor:pointer;" title="Check off task as done">
+          <strong class="item-title">${task.text}</strong>
+          ${task.subject ? `<span class="badge c-purple">${task.subject}</span>` : ''}
+          ${formatTags(task.section, task.student)}
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span style="font-size:0.85rem; color:var(--subtext);">${task.date}</span>
+          ${isTeacher() ? `<button class="c-red del-btn" style="padding:5px 10px;">✕</button>` : ''}
+        </div>
+      `;
+
+      // BOTH STUDENTS AND TEACHERS CAN CHECK OFF TASKS AS DONE
+      const cb = div.querySelector('input[type="checkbox"]');
+      cb.onchange = () => {
+        task.done = cb.checked;
+        if (task.done) {
+          const r = cb.getBoundingClientRect();
+          celebrate(r.left + 10, r.top + 10);
+        }
+        save();
+        renderDailyTasks();
+        renderWeekly();
+      };
+
+      if (isTeacher()) {
+        div.querySelector('.del-btn').onclick = () => {
+          cls.tasks = cls.tasks.filter(t => t.id !== task.id);
+          save();
+          renderAll();
+        };
+      }
+      list.appendChild(div);
+    });
+  }
+
+  filterDateEl.onchange = renderDailyTasks;
+  document.getElementById('filterSection').onchange = renderDailyTasks;
+  document.getElementById('filterStudent').onchange = renderDailyTasks;
+
+  document.getElementById('addTaskBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const text = document.getElementById('taskText').value.trim();
+    if (!text) return;
+    const cls = getActiveClass();
+    cls.tasks.push({
+      id: 't_' + Date.now(),
+      text,
+      subject: document.getElementById('taskSubject').value.trim(),
+      date: document.getElementById('taskDate').value || todayStr,
+      section: document.getElementById('taskSection').value,
+      student: document.getElementById('taskStudent').value,
+      done: false
+    });
+    document.getElementById('taskText').value = '';
+    save();
+    renderAll();
+  };
+
+  // WEEKLY VIEW
+  function renderWeekly() {
+    const cls = getActiveClass();
+    const grid = document.getElementById('weeklyGrid');
+    grid.innerHTML = '';
+    const base = new Date(filterDateEl.value || todayStr);
+    const dayOfWeek = base.getDay();
+    const start = new Date(base);
+    start.setDate(base.getDate() - dayOfWeek);
+
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const dStr = d.toISOString().split('T')[0];
+
+      const col = document.createElement('div');
+      col.className = 'day-col';
+      col.innerHTML = `<h4>${dayNames[i]} (${dStr.slice(5)})</h4>`;
+
+      cls.tasks.filter(t => t.date === dStr).forEach(t => {
+        const item = document.createElement('div');
+        item.style.fontSize = '0.85rem';
+        item.style.marginBottom = '6px';
+        item.style.textDecoration = t.done ? 'line-through' : 'none';
+        item.innerHTML = `<input type="checkbox" ${t.done ? 'checked' : ''}> ${t.text}`;
+        item.querySelector('input').onchange = (e) => {
+          t.done = e.target.checked;
+          if (t.done) celebrate(e.clientX, e.clientY);
+          save();
+          renderDailyTasks();
+          renderWeekly();
+        };
+        col.appendChild(item);
+      });
+
+      cls.tests.filter(ex => ex.date === dStr).forEach(ex => {
+        const badge = document.createElement('div');
+        badge.className = 'badge c-red';
+        badge.style.marginTop = '4px';
+        badge.textContent = `📝 ${ex.title}`;
+        col.appendChild(badge);
+      });
+
+      grid.appendChild(col);
+    }
+  }
+
+  // MONTHLY CALENDAR
+  function renderCalendar() {
+    const cls = getActiveClass();
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    document.getElementById('monthTitle').textContent = `📆 ${cls.name} — ${monthNames[calMonth]} ${calYear}`;
+
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+      const h = document.createElement('div');
+      h.className = 'cal-header';
+      h.textContent = d;
+      grid.appendChild(h);
+    });
+
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      grid.appendChild(document.createElement('div'));
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const mStr = String(calMonth + 1).padStart(2, '0');
+      const dStr = String(day).padStart(2, '0');
+      const fullDate = `${calYear}-${mStr}-${dStr}`;
+
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      cell.innerHTML = `<strong>${day}</strong>`;
+
+      const tCount = cls.tasks.filter(t => t.date === fullDate).length;
+      const exList = cls.tests.filter(ex => ex.date === fullDate);
+
+      if (tCount) cell.innerHTML += `<div style="color:var(--txt-blue); font-size:0.78rem;">• ${tCount} task(s)</div>`;
+      exList.forEach(ex => {
+        cell.innerHTML += `<div style="color:var(--txt-red); font-size:0.78rem;">📝 ${ex.title}</div>`;
+      });
+
+      grid.appendChild(cell);
+    }
+  }
+
+  document.getElementById('prevMonthBtn').onclick = () => {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  };
+  document.getElementById('nextMonthBtn').onclick = () => {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  };
+
+  // TESTS & EXAMS
+  function renderTests() {
+    const cls = getActiveClass();
+    const list = document.getElementById('testList');
+    list.innerHTML = cls.tests.length ? '' : `<p style="color:var(--subtext);">No tests scheduled yet.</p>`;
+
+    cls.tests.forEach(test => {
+      const diff = Math.ceil((new Date(test.date) - new Date(todayStr)) / 86400000);
+      const tag = diff < 0 ? 'Completed' : diff === 0 ? 'Today!' : `In ${diff} day(s)`;
+
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `
+        <div>
+          <strong>📝 ${test.title}</strong>
+          ${test.subject ? `<span class="badge c-green">${test.subject}</span>` : ''}
+          ${formatTags(test.section, test.student)}
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="badge c-yellow">${test.date} (${tag})</span>
+          ${isTeacher() ? `<button class="c-red del-btn" style="padding:5px 10px;">✕</button>` : ''}
+        </div>
+      `;
+      if (isTeacher()) {
+        div.querySelector('.del-btn').onclick = () => {
+          cls.tests = cls.tests.filter(x => x.id !== test.id);
+          save();
+          renderAll();
+        };
+      }
+      list.appendChild(div);
+    });
+  }
+
+  document.getElementById('addTestBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const title = document.getElementById('testTitle').value.trim();
+    if (!title) return;
+    getActiveClass().tests.push({
+      id: 'ex_' + Date.now(),
+      title,
+      subject: document.getElementById('testSubject').value.trim(),
+      date: document.getElementById('testDate').value || todayStr,
+      section: document.getElementById('testSection').value,
+      student: document.getElementById('testStudent').value
+    });
+    document.getElementById('testTitle').value = '';
+    save();
+    renderAll();
+  };
+
+  // MEDIA VAULT
+  function renderMedia() {
+    const cls = getActiveClass();
+    const list = document.getElementById('mediaList');
+    list.innerHTML = cls.media.length ? '' : `<p style="color:var(--subtext);">No resources uploaded for this class yet.</p>`;
+
+    cls.media.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.style.flexDirection = 'column';
+      card.style.alignItems = 'flex-start';
+
+      let preview = '';
+      if (item.type === 'image' && item.url) preview = `<div class="media-preview"><img src="${item.url}" alt="${item.title}"></div>`;
+      else if (item.type === 'video' && item.url) preview = `<div class="media-preview"><video src="${item.url}" controls></video></div>`;
+      else if (item.type === 'audio' && item.url) preview = `<div class="media-preview"><audio src="${item.url}" controls></audio></div>`;
+      else if (item.url) preview = `<div style="margin-top:8px;"><a href="${item.url}" target="_blank" style="color:var(--txt-blue); font-weight:600;">🔗 Open Resource</a></div>`;
+
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+          <strong>${item.title}</strong>
+          ${isTeacher() ? `<button class="c-red del-btn" style="padding:4px 9px;">✕</button>` : ''}
+        </div>
+        <div style="margin-top:4px;">${formatTags(item.section, item.student)}</div>
+        ${preview}
+      `;
+      if (isTeacher()) {
+        card.querySelector('.del-btn').onclick = () => {
+          cls.media = cls.media.filter(m => m.id !== item.id);
+          save();
+          renderMedia();
+        };
+      }
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById('addMediaBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const title = document.getElementById('mediaTitle').value.trim();
+    const type = document.getElementById('mediaType').value;
+    const urlInput = document.getElementById('mediaUrl').value.trim();
+    const fileInput = document.getElementById('mediaFile');
+    if (!title) return;
+
+    const pushItem = (finalUrl) => {
+      getActiveClass().media.push({
+        id: 'm_' + Date.now(),
+        title,
+        type,
+        url: finalUrl,
+        section: document.getElementById('mediaSection').value,
+        student: document.getElementById('mediaStudent').value
+      });
+      document.getElementById('mediaTitle').value = '';
+      document.getElementById('mediaUrl').value = '';
+      fileInput.value = '';
+      save();
+      renderMedia();
+    };
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => pushItem(e.target.result);
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      pushItem(urlInput);
+    }
+  };
+
+  // GAME TASKS
+  function renderGames() {
+    const cls = getActiveClass();
+    const list = document.getElementById('gameList');
+    list.innerHTML = cls.games.length ? '' : `<p style="color:var(--subtext);">No game tasks assigned yet.</p>`;
+
+    cls.games.forEach(g => {
+      const div = document.createElement('div');
+      div.className = 'item-card' + (g.done ? ' done' : '');
+      div.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <input type="checkbox" ${g.done ? 'checked' : ''} style="width:20px; height:20px; cursor:pointer;" title="Check off game task as done">
+          <strong class="item-title">🎮 ${g.title}</strong>
+          ${formatTags(g.section, g.student)}
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          ${g.url ? `<a href="${g.url}" target="_blank"><button class="c-purple">▶ Play Game</button></a>` : ''}
+          ${isTeacher() ? `<button class="c-red del-btn" style="padding:5px 10px;">✕</button>` : ''}
+        </div>
+      `;
+
+      // BOTH STUDENTS AND TEACHERS CAN CHECK OFF GAME TASKS AS DONE
+      const cb = div.querySelector('input[type="checkbox"]');
+      cb.onchange = () => {
+        g.done = cb.checked;
+        if (g.done) {
+          const r = cb.getBoundingClientRect();
+          celebrate(r.left + 10, r.top + 10);
+        }
+        save();
+        renderGames();
+      };
+
+      if (isTeacher()) {
+        div.querySelector('.del-btn').onclick = () => {
+          cls.games = cls.games.filter(x => x.id !== g.id);
+          save();
+          renderGames();
+        };
+      }
+      list.appendChild(div);
+    });
+  }
+
+  document.getElementById('addGameBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const title = document.getElementById('gameTitle').value.trim();
+    if (!title) return;
+    getActiveClass().games.push({
+      id: 'g_' + Date.now(),
+      title,
+      url: document.getElementById('gameUrl').value.trim(),
+      section: document.getElementById('gameSection').value,
+      student: document.getElementById('gameStudent').value,
+      done: false
+    });
+    document.getElementById('gameTitle').value = '';
+    document.getElementById('gameUrl').value = '';
+    save();
+    renderGames();
+  };
+
+  // HABIT STREAKS
+  function renderHabits() {
+    const cls = getActiveClass();
+    const list = document.getElementById('habitList');
+    list.innerHTML = cls.habits.length ? '' : `<p style="color:var(--subtext);">No habits tracked yet.</p>`;
+
+    cls.habits.forEach(h => {
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `
+        <div>
+          <strong>${h.name}</strong> ${formatTags(h.section, h.student)}
+          <div style="color: var(--txt-orange); font-size: 0.9rem; margin-top:4px;">🔥 ${h.streak} day streak</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="${h.doneToday ? 'c-green' : 'c-blue'} check-habit">
+            ${h.doneToday ? '✓ Done Today' : 'Check Off Today'}
+          </button>
+          ${isTeacher() ? `<button class="c-red del-btn" style="padding:5px 10px;">✕</button>` : ''}
+        </div>
+      `;
+
+      // BOTH STUDENTS AND TEACHERS CAN CHECK OFF HABITS
+      div.querySelector('.check-habit').onclick = (e) => {
+        if (!h.doneToday) {
+          h.doneToday = true;
+          h.streak += 1;
+          celebrate(e.clientX, e.clientY);
+        } else {
+          h.doneToday = false;
+          h.streak = Math.max(0, h.streak - 1);
+        }
+        save();
+        renderHabits();
+      };
+
+      if (isTeacher()) {
+        div.querySelector('.del-btn').onclick = () => {
+          cls.habits = cls.habits.filter(x => x.id !== h.id);
+          save();
+          renderHabits();
+        };
+      }
+      list.appendChild(div);
+    });
+  }
+
+  document.getElementById('addHabitBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const name = document.getElementById('habitName').value.trim();
+    if (!name) return;
+    getActiveClass().habits.push({
+      id: 'h_' + Date.now(),
+      name,
+      section: document.getElementById('habitSection').value,
+      student: document.getElementById('habitStudent').value,
+      streak: 0,
+      doneToday: false
+    });
+    document.getElementById('habitName').value = '';
+    save();
+    renderHabits();
+  };
+
+  // TEACHER VOTE SYSTEM FOR WEEKLY CLASS LEADER
+  function renderVotes() {
+    const cls = getActiveClass();
+    const counts = {};
+    cls.students.forEach(s => counts[s.name] = 0);
+    cls.votes.forEach(v => { counts[v.student] = (counts[v.student] || 0) + 1; });
+
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const banner = document.getElementById('leaderBanner');
+    if (sorted.length && sorted[0][1] > 0) {
+      const topScore = sorted[0][1];
+      const leaders = sorted.filter(x => x[1] === topScore).map(x => x[0]);
+      banner.textContent = leaders.length > 1
+        ? `👑 Tied Weekly Class Leaders: ${leaders.join(' & ')} (${topScore} votes each)`
+        : `👑 Weekly Class Leader: ${leaders[0]} (${topScore} vote${topScore > 1 ? 's' : ''})`;
+    } else {
+      banner.textContent = '👑 No teacher votes cast for this week yet.';
+    }
+
+    const standings = document.getElementById('voteStandings');
+    standings.innerHTML = sorted.length ? '' : `<p style="color:var(--subtext);">Add students to the roster first.</p>`;
+    sorted.forEach(([stu, count], i) => {
+      const card = document.createElement('div');
+      card.className = 'vote-card';
+      card.innerHTML = `
+        <span><strong>#${i + 1} ${stu}</strong></span>
+        <span class="badge c-yellow">${count} vote(s)</span>
+      `;
+      standings.appendChild(card);
+    });
+
+    const log = document.getElementById('voteLog');
+    log.innerHTML = cls.votes.length ? '' : `<p style="color:var(--subtext);">No votes logged yet.</p>`;
+    [...cls.votes].reverse().forEach(v => {
+      const item = document.createElement('div');
+      item.className = 'item-card';
+      item.innerHTML = `
+        <div>
+          <strong>${v.student}</strong> <span style="color:var(--subtext);">voted by ${v.teacher}</span>
+          ${v.reason ? `<div style="font-size:0.88rem; color:var(--txt-green);">"${v.reason}"</div>` : ''}
+        </div>
+        <span style="font-size:0.8rem; color:var(--subtext);">${v.time}</span>
+      `;
+      log.appendChild(item);
+    });
+  }
+
+  document.getElementById('castVoteBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const student = document.getElementById('voteStudentSelect').value;
+    if (!student) return;
+    getActiveClass().votes.push({
+      id: 'v_' + Date.now(),
+      student,
+      teacher: state.currentTeacher,
+      reason: document.getElementById('voteReason').value.trim(),
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    document.getElementById('voteReason').value = '';
+    save();
+    renderVotes();
+  };
+
+  document.getElementById('resetVotesBtn').onclick = () => {
+    if (!isTeacher()) return;
+    getActiveClass().votes = [];
+    save();
+    renderVotes();
+  };
+
+  // TEACHER ONLY: ROSTER & SECTIONS
+  function renderRoster() {
+    const cls = getActiveClass();
+    const secList = document.getElementById('sectionList');
+    secList.innerHTML = '';
+    cls.sections.forEach(sec => {
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `<span>${sec}</span><button class="c-red" style="padding:4px 9px;">✕</button>`;
+      div.querySelector('button').onclick = () => {
+        cls.sections = cls.sections.filter(s => s !== sec);
+        save();
+        renderAll();
+      };
+      secList.appendChild(div);
+    });
+
+    const stuList = document.getElementById('studentList');
+    stuList.innerHTML = '';
+    cls.students.forEach(stu => {
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `
+        <div><strong>${stu.name}</strong> ${stu.section ? `<span class="badge c-orange">${stu.section}</span>` : ''}</div>
+        <button class="c-red" style="padding:4px 9px;">✕</button>
+      `;
+      div.querySelector('button').onclick = () => {
+        cls.students = cls.students.filter(s => s.id !== stu.id);
+        save();
+        renderAll();
+      };
+      stuList.appendChild(div);
+    });
+  }
+
+  document.getElementById('addSectionBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const val = document.getElementById('newSectionInput').value.trim();
+    if (!val) return;
+    const cls = getActiveClass();
+    if (!cls.sections.includes(val)) cls.sections.push(val);
+    document.getElementById('newSectionInput').value = '';
+    save();
+    renderAll();
+  };
+
+  document.getElementById('addStudentBtn').onclick = () => {
+    if (!isTeacher()) return;
+    const name = document.getElementById('newStudentInput').value.trim();
+    if (!name) return;
+    getActiveClass().students.push({
+      id: 's_' + Date.now(),
+      name,
+      section: document.getElementById('newStudentSection').value
+    });
+    document.getElementById('newStudentInput').value = '';
+    save();
+    renderAll();
+  };
+
+  function renderAll() {
+    applyTheme();
+    applyRoleUI();
+    renderClassTabs();
+    populateSelects();
+    renderDailyTasks();
+    renderWeekly();
+    renderCalendar();
+    renderTests();
+    renderMedia();
+    renderGames();
+    renderHabits();
+    renderVotes();
+    renderRoster();
+  }
+
+  renderAll();
+</script>
+</body>
+  </html>
