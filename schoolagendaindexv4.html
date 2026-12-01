@@ -20,6 +20,7 @@
     --purple: #e0bbe4;
     --pink: #ffc8dd;
     --dark-text: #1c1c24;
+    /* High-contrast font colors for Dark Mode */
     --txt-red: #ffb3ba;
     --txt-orange: #ffdfba;
     --txt-yellow: #ffffba;
@@ -35,6 +36,7 @@
     --subtext: #565668;
     --border: #dcdce8;
     --input-bg: #f0eff7;
+    /* Deeper, crisp high-contrast pastel shades for Light Mode text */
     --txt-red: #b83244;
     --txt-orange: #a85408;
     --txt-yellow: #856800;
@@ -106,6 +108,7 @@
   button:active { transform: scale(0.97); }
   button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
+  /* Class Tabs Bar */
   .class-tabs-bar {
     display: flex;
     align-items: center;
@@ -130,6 +133,7 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   }
 
+  /* Sub-Navigation Tabs */
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -213,6 +217,7 @@
   .tag-sec { background: var(--orange); }
   .tag-stu { background: var(--blue); }
 
+  /* Weekly & Monthly Grids */
   .week-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -237,6 +242,7 @@
     font-size: 0.85rem;
   }
 
+  /* Vault Media */
   .vault-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -253,6 +259,7 @@
     margin-top: 8px;
   }
 
+  /* Modal */
   .modal-backdrop {
     display: none;
     position: fixed;
@@ -312,6 +319,7 @@
     <button class="c-blue" style="padding:6px 12px; font-size:0.88rem;" onclick="openAuthModal('student')">Student Sign-In</button>
   </div>
 
+  <!-- CLASS TABS BAR -->
   <div class="class-tabs-bar">
     <strong style="color: var(--txt-purple);">📚 Classes:</strong>
     <div id="classTabsList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
@@ -322,6 +330,7 @@
     </div>
   </div>
 
+  <!-- ACTIVE CLASS HEADER & OPTIONAL FILTER -->
   <div class="row" style="justify-content: space-between;">
     <h2 id="activeClassTitle" style="margin:0; color: var(--txt-blue);">Grade 4 - Homeroom</h2>
     <div class="row" style="margin:0;">
@@ -331,6 +340,7 @@
     </div>
   </div>
 
+  <!-- PLANNER SUB-TABS -->
   <nav class="tabs">
     <button class="tab-btn active c-red" data-tab="daily">📅 Daily Tasks</button>
     <button class="tab-btn c-orange" data-tab="weekly">🗓️ Weekly</button>
@@ -343,6 +353,7 @@
     <button class="tab-btn c-green teacher-only" data-tab="roster">👩‍🏫 Sections & Students</button>
   </nav>
 
+  <!-- 1. DAILY TASKS -->
   <section id="daily" class="panel active">
     <div class="row" style="justify-content:space-between;">
       <h3 style="margin:0; color:var(--txt-red);">Daily Assignments & Homework</h3>
@@ -360,16 +371,19 @@
     <div id="dailyTaskList"></div>
   </section>
 
+  <!-- 2. WEEKLY VIEW -->
   <section id="weekly" class="panel">
     <h3 style="margin-top:0; color:var(--txt-orange);">7-Day Weekly Overview</h3>
     <div class="week-grid" id="weeklyGrid"></div>
   </section>
 
+  <!-- 3. MONTHLY VIEW -->
   <section id="monthly" class="panel">
     <h3 id="monthHeading" style="margin-top:0; color:var(--txt-yellow);">Monthly Calendar</h3>
     <div class="cal-grid" id="monthlyGrid"></div>
   </section>
 
+  <!-- 4. TESTS & EXAMS -->
   <section id="tests" class="panel">
     <h3 style="margin-top:0; color:var(--txt-green);">Upcoming Tests & Quizzes</h3>
     <div class="row teacher-only">
@@ -382,6 +396,7 @@
     <div id="testList"></div>
   </section>
 
+  <!-- 5. MEDIA & LINKS VAULT -->
   <section id="vault" class="panel">
     <h3 style="margin-top:0; color:var(--txt-blue);">Study Materials (Images, Video, Audio, Docs & Links)</h3>
     <div class="teacher-only-block" style="margin-bottom:18px;">
@@ -406,6 +421,7 @@
     <div class="vault-grid" id="vaultGrid"></div>
   </section>
 
+  <!-- 6. GAME TASKS -->
   <section id="games" class="panel">
     <h3 style="margin-top:0; color:var(--txt-purple);">Educational Game Missions</h3>
     <div class="row teacher-only">
@@ -418,6 +434,7 @@
     <div id="gameList"></div>
   </section>
 
+  <!-- 7. HABIT STREAKS -->
   <section id="habits" class="panel">
     <h3 style="margin-top:0; color:var(--txt-red);">Classroom & Student Habit Streaks</h3>
     <div class="row teacher-only">
@@ -429,6 +446,7 @@
     <div id="habitList"></div>
   </section>
 
+  <!-- 8. TEACHER VOTE FOR WEEKLY CLASS LEADER -->
   <section id="leader" class="panel">
     <h3 style="margin-top:0; color:var(--txt-orange);">🏆 Weekly Class Leader (Teacher Voting)</h3>
     <div id="leaderCrownBox" style="padding:14px; border-radius:14px; background:var(--yellow); color:var(--dark-text); font-weight:700; margin-bottom:16px;">
@@ -446,6 +464,7 @@
     <div id="voteResultsList"></div>
   </section>
 
+  <!-- 9. ROSTER MANAGEMENT (TEACHER ONLY) -->
   <section id="roster" class="panel">
     <h3 style="margin-top:0; color:var(--txt-green);">Manage Sections & Student List</h3>
     <div class="row">
@@ -466,18 +485,19 @@
   </section>
 </div>
 
+<!-- TEACHER & STUDENT LOGIN / REGISTER MODAL -->
 <div class="modal-backdrop" id="authModal">
   <div class="modal-box">
     <h3 id="modalTitle" style="margin-top:0; color:var(--txt-purple);">🔐 Portal Sign-In</h3>
     <p id="modalDemoHint" style="font-size:0.9rem; color:var(--subtext);">
-      Demo Account: <strong>Student1</strong> / Passcode: <strong>1234</strong>
+      Demo Student: <strong>Student1</strong> / Passcode: <strong>1234</strong>
     </p>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <input type="text" id="authUser" placeholder="Username / Student Name">
       <input type="password" id="authPass" placeholder="Passcode">
       <div class="row" style="margin:0;">
         <button id="loginSubmitBtn" class="c-green" style="flex:1;">Sign In</button>
-        <button id="registerSubmitBtn" class="c-blue" style="flex:1;">Create Account</button>
+        <button id="registerSubmitBtn" class="c-blue" style="flex:1;">Register Account</button>
       </div>
       <button id="closeModalBtn" class="c-red">Cancel</button>
     </div>
@@ -537,7 +557,7 @@
 
   let currentTeacher = sessionStorage.getItem('loggedTeacher') || null;
   let currentStudent = sessionStorage.getItem('loggedStudent') || null;
-  let authMode = 'student';
+  let authMode = 'student'; // 'student' | 'teacher'
 
   function save() {
     localStorage.setItem('pastelSchoolRoleAgenda', JSON.stringify(state));
@@ -568,6 +588,7 @@
     }
   }
 
+  // Theme & Role UI
   function updateRoleAndTheme() {
     document.body.classList.toggle('light-mode', state.lightMode);
     document.getElementById('themeToggle').textContent = state.lightMode ? '🌙 Dark Mode' : '☀️ Light Mode';
@@ -608,6 +629,7 @@
     updateRoleAndTheme();
   };
 
+  // Auth Modal Handlers
   const authModal = document.getElementById('authModal');
 
   function openAuthModal(mode) {
@@ -718,6 +740,7 @@
     renderAll();
   };
 
+  // Class Tabs
   const tabColors = ['c-red', 'c-orange', 'c-yellow', 'c-green', 'c-blue', 'c-purple', 'c-pink'];
   function renderClassTabs() {
     const container = document.getElementById('classTabsList');
@@ -766,6 +789,7 @@
     renderAll();
   };
 
+  // Populate Section & Student Dropdowns
   function populateDropdowns() {
     const cls = getActiveClass();
     document.getElementById('activeClassTitle').textContent = cls.name;
@@ -812,6 +836,7 @@
   document.getElementById('filterSection').onchange = () => renderAll();
   document.getElementById('filterStudent').onchange = () => renderAll();
 
+  // Sub-tabs Navigation
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -821,6 +846,7 @@
     };
   });
 
+  // 1. Daily Tasks
   const dateInput = document.getElementById('selectedDate');
   dateInput.value = todayISO;
   dateInput.onchange = () => renderDailyTasks();
@@ -888,6 +914,7 @@
     renderAll();
   };
 
+  // 2. Weekly View
   function renderWeekly() {
     const cls = getActiveClass();
     const grid = document.getElementById('weeklyGrid');
@@ -912,6 +939,7 @@
     }
   }
 
+  // 3. Monthly View
   function renderMonthly() {
     const cls = getActiveClass();
     const grid = document.getElementById('monthlyGrid');
@@ -936,6 +964,7 @@
     }
   }
 
+  // 4. Tests
   function renderTests() {
     const cls = getActiveClass();
     const list = document.getElementById('testList');
@@ -979,6 +1008,7 @@
     renderAll();
   };
 
+  // 5. Media Vault
   function renderVault() {
     const cls = getActiveClass();
     const grid = document.getElementById('vaultGrid');
@@ -1046,6 +1076,7 @@
     }
   };
 
+  // 6. Game Tasks
   function renderGames() {
     const cls = getActiveClass();
     const list = document.getElementById('gameList');
@@ -1104,6 +1135,7 @@
     renderGames();
   };
 
+  // 7. Habit Streaks
   function renderHabits() {
     const cls = getActiveClass();
     const list = document.getElementById('habitList');
@@ -1164,6 +1196,7 @@
     renderHabits();
   };
 
+  // 8. Teacher Vote System for Weekly Class Leader
   function renderLeaderVotes() {
     const cls = getActiveClass();
     const counts = {};
@@ -1214,6 +1247,7 @@
     renderLeaderVotes();
   };
 
+  // 9. Roster Management
   function renderRoster() {
     const cls = getActiveClass();
     const secContainer = document.getElementById('sectionTags');
