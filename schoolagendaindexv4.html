@@ -1,0 +1,56 @@
+        save();
+        renderAll();
+      };
+      stuList.appendChild(div);
+    });
+  }
+
+  document.getElementById('addSectionBtn').onclick = () => {
+    const cls = getActiveClass();
+    const sec = document.getElementById('newSectionInput').value.trim();
+    if (!sec || cls.sections.includes(sec)) return;
+    cls.sections.push(sec);
+    document.getElementById('newSectionInput').value = '';
+    save();
+    renderAll();
+  };
+
+  document.getElementById('addStudentBtn').onclick = () => {
+    const cls = getActiveClass();
+    const name = document.getElementById('newStudentInput').value.trim();
+    const pass = document.getElementById('newStudentPass').value.trim() || '1234';
+    if (!name) return;
+    cls.students.push({
+      id: 's' + Date.now(),
+      name,
+      section: document.getElementById('studentAssignSection').value,
+      pass
+    });
+    if (!state.studentUsers.some(u => u.username.toLowerCase() === name.toLowerCase())) {
+      state.studentUsers.push({ username: name, pass });
+    }
+    document.getElementById('newStudentInput').value = '';
+    document.getElementById('newStudentPass').value = '';
+    save();
+    renderAll();
+  };
+
+  function renderAll() {
+    renderClassTabs();
+    populateDropdowns();
+    renderDailyTasks();
+    renderWeekly();
+    renderMonthly();
+    renderTests();
+    renderVault();
+    renderGames();
+    renderHabits();
+    renderLeaderVotes();
+    renderRoster();
+  }
+
+  updateRoleAndTheme();
+  renderAll();
+</script>
+</body>
+</html>
