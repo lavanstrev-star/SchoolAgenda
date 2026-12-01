@@ -302,7 +302,7 @@
     <div>
       <h1>🌈 Pastel School Agenda</h1>
       <div style="color: var(--subtext); font-size: 0.92rem; margin-top: 4px;">
-        Students sign in with a passcode to check off tasks. Teachers sign in to edit & vote.
+        Students sign in with a passcode to check off tasks. Teachers sign in to edit &amp; vote.
       </div>
     </div>
     <div class="role-bar">
@@ -316,7 +316,7 @@
 
   <div class="guest-banner">
     <span>🔒 You are currently viewing as a guest. Sign in with your <strong>Student Passcode</strong> to check off tasks and track habits.</span>
-    <button class="c-blue" style="padding:6px 12px; font-size:0.88rem;" onclick="openAuthModal('student')">Student Sign-In</button>
+    <button id="bannerStudentLoginBtn" class="c-blue" style="padding:6px 12px; font-size:0.88rem;">Student Sign-In</button>
   </div>
 
   <!-- CLASS TABS BAR -->
@@ -345,18 +345,18 @@
     <button class="tab-btn active c-red" data-tab="daily">📅 Daily Tasks</button>
     <button class="tab-btn c-orange" data-tab="weekly">🗓️ Weekly</button>
     <button class="tab-btn c-yellow" data-tab="monthly">📆 Monthly</button>
-    <button class="tab-btn c-green" data-tab="tests">📝 Tests & Exams</button>
-    <button class="tab-btn c-blue" data-tab="vault">📁 Media & Links</button>
+    <button class="tab-btn c-green" data-tab="tests">📝 Tests &amp; Exams</button>
+    <button class="tab-btn c-blue" data-tab="vault">📁 Media &amp; Links</button>
     <button class="tab-btn c-purple" data-tab="games">🎮 Game Tasks</button>
     <button class="tab-btn c-pink" data-tab="habits">🔥 Habit Streaks</button>
     <button class="tab-btn c-orange" data-tab="leader">🏆 Weekly Leader Vote</button>
-    <button class="tab-btn c-green teacher-only" data-tab="roster">👩‍🏫 Sections & Students</button>
+    <button class="tab-btn c-green teacher-only" data-tab="roster">👩‍🏫 Sections &amp; Students</button>
   </nav>
 
   <!-- 1. DAILY TASKS -->
   <section id="daily" class="panel active">
     <div class="row" style="justify-content:space-between;">
-      <h3 style="margin:0; color:var(--txt-red);">Daily Assignments & Homework</h3>
+      <h3 style="margin:0; color:var(--txt-red);">Daily Assignments &amp; Homework</h3>
       <input type="date" id="selectedDate">
     </div>
 
@@ -385,7 +385,7 @@
 
   <!-- 4. TESTS & EXAMS -->
   <section id="tests" class="panel">
-    <h3 style="margin-top:0; color:var(--txt-green);">Upcoming Tests & Quizzes</h3>
+    <h3 style="margin-top:0; color:var(--txt-green);">Upcoming Tests &amp; Quizzes</h3>
     <div class="row teacher-only">
       <input type="text" id="testTitle" placeholder="Test title (e.g., Chapter 4 Science Quiz)">
       <input type="date" id="testDate">
@@ -398,7 +398,7 @@
 
   <!-- 5. MEDIA & LINKS VAULT -->
   <section id="vault" class="panel">
-    <h3 style="margin-top:0; color:var(--txt-blue);">Study Materials (Images, Video, Audio, Docs & Links)</h3>
+    <h3 style="margin-top:0; color:var(--txt-blue);">Study Materials (Images, Video, Audio, Docs &amp; Links)</h3>
     <div class="teacher-only-block" style="margin-bottom:18px;">
       <div class="row">
         <input type="text" id="mediaTitle" placeholder="Resource title...">
@@ -436,7 +436,7 @@
 
   <!-- 7. HABIT STREAKS -->
   <section id="habits" class="panel">
-    <h3 style="margin-top:0; color:var(--txt-red);">Classroom & Student Habit Streaks</h3>
+    <h3 style="margin-top:0; color:var(--txt-red);">Classroom &amp; Student Habit Streaks</h3>
     <div class="row teacher-only">
       <input type="text" id="habitTitle" placeholder="Habit (e.g., Read 15 mins daily)">
       <select id="habitSectionOpt"><option value="">Section (Optional)</option></select>
@@ -460,13 +460,13 @@
       <button id="resetVotesBtn" class="c-red">Reset Weekly Votes</button>
     </div>
 
-    <h4 style="color:var(--txt-blue); margin-bottom:8px;">Standings & Recent Teacher Votes</h4>
+    <h4 style="color:var(--txt-blue); margin-bottom:8px;">Standings &amp; Recent Teacher Votes</h4>
     <div id="voteResultsList"></div>
   </section>
 
   <!-- 9. ROSTER MANAGEMENT (TEACHER ONLY) -->
   <section id="roster" class="panel">
-    <h3 style="margin-top:0; color:var(--txt-green);">Manage Sections & Student List</h3>
+    <h3 style="margin-top:0; color:var(--txt-green);">Manage Sections &amp; Student List</h3>
     <div class="row">
       <input type="text" id="newSectionInput" placeholder="Add section (e.g., Section A)">
       <button id="addSectionBtn" class="c-orange">+ Add Section</button>
@@ -490,14 +490,14 @@
   <div class="modal-box">
     <h3 id="modalTitle" style="margin-top:0; color:var(--txt-purple);">🔐 Portal Sign-In</h3>
     <p id="modalDemoHint" style="font-size:0.9rem; color:var(--subtext);">
-      Demo Student: <strong>Student1</strong> / Passcode: <strong>1234</strong>
+      Demo Account: <strong>Student1</strong> / Passcode: <strong>1234</strong>
     </p>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <input type="text" id="authUser" placeholder="Username / Student Name">
       <input type="password" id="authPass" placeholder="Passcode">
       <div class="row" style="margin:0;">
         <button id="loginSubmitBtn" class="c-green" style="flex:1;">Sign In</button>
-        <button id="registerSubmitBtn" class="c-blue" style="flex:1;">Register Account</button>
+        <button id="registerSubmitBtn" class="c-blue" style="flex:1;">Create Account</button>
       </div>
       <button id="closeModalBtn" class="c-red">Cancel</button>
     </div>
@@ -557,7 +557,7 @@
 
   let currentTeacher = sessionStorage.getItem('loggedTeacher') || null;
   let currentStudent = sessionStorage.getItem('loggedStudent') || null;
-  let authMode = 'student'; // 'student' | 'teacher'
+  let authMode = 'student';
 
   function save() {
     localStorage.setItem('pastelSchoolRoleAgenda', JSON.stringify(state));
@@ -652,6 +652,7 @@
   }
 
   document.getElementById('openStudentLoginBtn').onclick = () => openAuthModal('student');
+  document.getElementById('bannerStudentLoginBtn').onclick = () => openAuthModal('student');
   document.getElementById('openTeacherLoginBtn').onclick = () => openAuthModal('teacher');
   document.getElementById('closeModalBtn').onclick = () => authModal.classList.remove('open');
 
