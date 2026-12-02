@@ -6,12 +6,31 @@
 <title>Pastel Rainbow School Agenda (Teacher & Student Portals)</title>
 <style>
   /* Page Background */
+/* Soft Baby Blue & Pastel Sky Background */
+body {
+  background: linear-gradient(
+    180deg,
+    #D6EFFF 0%,
+    #EBF7FF 45%,
+    #F5F0FF 100%
+  ) !important;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #2C3E50;
+}
 
+/* Make sure no main box covers up the baby blue background */
+.container, main, .app-wrapper {
+  background: transparent !important;
+}
 
-/* Main Title (h1) */
+/* Cute, Crisp & Highly Visible H1 Title */
 h1 {
-  color: #5B4B8A !important;
-  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.85);
+  color: #3A4E7A !important;
+  background: none !important;
+  -webkit-text-fill-color: #3A4E7A !important;
+  text-shadow: 0 2px 0 #FFFFFF;
+  font-weight: 800;
 }
 
 /* Subheadings (h2, h3) */
@@ -37,25 +56,6 @@ button {
 
 button:nth-child(odd) {
   background-color: #F7B2C4;
-}
-
-  /* Page Background */
-body {
-  background: linear-gradient(
-    135deg,
-    #B8E1FF 0%,
-    #DBC6FF 35%,
-    #FFF0A6 70%,
-    #FFB8D0 100%
-  ) !important;
-  background-attachment: fixed;
-  min-height: 100vh;
-}
-
-/* Main Title (h1) */
-h1 {
-  color: #5B4B8A !important;
-  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.85);
 }
 
 /* Subheadings (h2, h3) */
