@@ -7,17 +7,45 @@
 <style>
   /* Page Background */
 /* Soft Baby Blue & Pastel Sky Background */
-body {
-  background: linear-gradient(
-    180deg,
-    #D6EFFF 0%,
-    #EBF7FF 45%,
-    #F5F0FF 100%
-  ) !important;
-  background-attachment: fixed;
-  min-height: 100vh;
-  color: #2C3E50;
+/* 1. Soft Baby Blue Background (overrides any other background rules) */
+html, body {
+  background: #DDF2FD !important;
+  background-image: linear-gradient(180deg, #CBEBFF 0%, #E6F6FF 50%, #F4FAFF 100%) !important;
+  background-attachment: fixed !important;
+  color: #264653 !important;
+  min-height: 100vh !important;
 }
+
+/* 2. Make sure any outer wrapper is transparent so the baby blue shows */
+body > div, .container, main {
+  background-color: transparent !important;
+}
+
+/* 3. Crisp, Cute, High-Visibility H1 Title */
+h1 {
+  color: #2B4C7E !important;
+  -webkit-text-fill-color: #2B4C7E !important;
+  background: none !important;
+  text-shadow: 0 2px 0 #FFFFFF !important;
+}
+
+/* 4. Clean White Cards with Soft Baby Blue Borders */
+section, .card, .panel, .box {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 2px solid #B5E2FA !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.06) !important;
+}
+
+/* 5. Matching Soft Blue & Pastel Buttons */
+button {
+  background-color: #AEE2FF !important;
+  color: #1E3A5F !important;
+  border: 1px solid #89CFF0 !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+}
+
 
 /* Make sure no main box covers up the baby blue background */
 .container, main, .app-wrapper {
