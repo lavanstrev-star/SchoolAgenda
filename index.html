@@ -4,177 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pastel Rainbow School Agenda (Teacher & Student Portals)</title>
-<style>
-  /* Page Background */
-/* Soft Baby Blue & Pastel Sky Background */
-/* 1. Soft Baby Blue Background (overrides any other background rules) */
-html, body {
-  background: #DDF2FD !important;
-  background-image: linear-gradient(180deg, #CBEBFF 0%, #E6F6FF 50%, #F4FAFF 100%) !important;
-  background-attachment: fixed !important;
-  color: #264653 !important;
-  min-height: 100vh !important;
-}
-
-/* 2. Make sure any outer wrapper is transparent so the baby blue shows */
-body > div, .container, main {
-  background-color: transparent !important;
-}
-
-/* 3. Crisp, Cute, High-Visibility H1 Title */
-h1 {
-  color: #2B4C7E !important;
-  -webkit-text-fill-color: #2B4C7E !important;
-  background: none !important;
-  text-shadow: 0 2px 0 #FFFFFF !important;
-}
-
-/* 4. Clean White Cards with Soft Baby Blue Borders */
-section, .card, .panel, .box {
-  background: rgba(255, 255, 255, 0.94) !important;
-  border: 2px solid #B5E2FA !important;
-  border-radius: 18px !important;
-  box-shadow: 0 4px 12px rgba(43, 76, 126, 0.06) !important;
-}
-
-/* 5. Matching Soft Blue & Pastel Buttons */
-button {
-  background-color: #AEE2FF !important;
-  color: #1E3A5F !important;
-  border: 1px solid #89CFF0 !important;
-  border-radius: 14px !important;
-  font-weight: 600 !important;
-}
-
-
-/* Make sure no main box covers up the baby blue background */
-.container, main, .app-wrapper {
-  background: transparent !important;
-}
-
-/* Cute, Crisp & Highly Visible H1 Title */
-h1 {
-  color: #3A4E7A !important;
-  background: none !important;
-  -webkit-text-fill-color: #3A4E7A !important;
-  text-shadow: 0 2px 0 #FFFFFF;
-  font-weight: 800;
-}
-
-/* Subheadings (h2, h3) */
-h2, h3 {
-  color: #3B6E7C !important;
-}
-
-/* White Cards with Soft Lilac Borders */
-.card, section, .tab-content, .container > div {
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 2px solid #E6DFF5;
-  border-radius: 18px;
-}
-
-/* Pastel Buttons */
-button {
-  background-color: #B5E2FA;
-  color: #3D3A4B;
-  border: none;
-  border-radius: 20px;
-  font-weight: 600;
-}
-
-button:nth-child(odd) {
-  background-color: #F7B2C4;
-}
-
-/* Subheadings (h2, h3) */
-h2, h3 {
-  color: #3B6E7C !important;
-}
-
-/* White Cards with Soft Lilac Borders */
-.card, section, .tab-content, .container > div {
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 2px solid #E6DFF5;
-  border-radius: 18px;
-}
-
-/* Pastel Buttons */
-button {
-  background-color: #B5E2FA;
-  color: #3D3A4B;
-  border: none;
-  border-radius: 20px;
-  font-weight: 600;
-}
-
-button:nth-child(odd) {
-  background-color: #F7B2C4;
-}
-
-  .agenda-header {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto 20px auto;
-  text-align: center;
-}
-
-.header-banner-img {
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  display: block;
-}
-
+  <style>
   :root {
-    --bg: #16161e;
-    --card: #22222e;
-    --text: #f4f4f8;
-    --subtext: #a8a8bc;
-    --border: #363648;
-    --input-bg: #2c2c3b;
-    --red: #ffb3ba;
-    --orange: #ffdfba;
-    --yellow: #ffffba;
-    --green: #baffc9;
-    --blue: #bae1ff;
-    --purple: #e0bbe4;
-    --pink: #ffc8dd;
-    --dark-text: #1c1c24;
-    --txt-red: #ffb3ba;
-    --txt-orange: #ffdfba;
-    --txt-yellow: #ffffba;
-    --txt-green: #baffc9;
-    --txt-blue: #bae1ff;
-    --txt-purple: #e0bbe4;
-  }
-
-  body.light-mode {
-    --bg: #f8f7fc;
-    --card: #ffffff;
-    --text: #1f1f29;
-    --subtext: #565668;
-    --border: #dcdce8;
-    --input-bg: #f0eff7;
-    --txt-red: #b83244;
-    --txt-orange: #a85408;
+    --bg: #FFF8EC;
+    --card: rgba(255, 255, 255, 0.92);
+    --text: #3D3A4B;
+    --subtext: #5A556E;
+    --border: #DFD3F5;
+    --input-bg: #F9F6FF;
+    --red: #F7B8C8;
+    --orange: #FFD8BE;
+    --yellow: #FFF2B2;
+    --green: #C4F0DB;
+    --blue: #C4E4FC;
+    --purple: #E2D4F8;
+    --pink: #F7B8C8;
+    --dark-text: #2E2A3B;
+    --txt-red: #9E4770;
+    --txt-orange: #9E6240;
     --txt-yellow: #856800;
-    --txt-green: #187a3d;
-    --txt-blue: #1a5c9e;
-    --txt-purple: #723285;
+    --txt-green: #2E6F73;
+    --txt-blue: #3B527E;
+    --txt-purple: #5B4B8A;
   }
 
   * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body {
+
+  html, body {
     margin: 0;
     padding: 20px;
-    background-color: var(--bg);
+    background: linear-gradient(
+      125deg,
+      #FCE1EA 0%,
+      #FFF7EB 38%,
+      #E3F8F1 72%,
+      #EAE2FA 100%
+    ) !important;
+    background-attachment: fixed !important;
     color: var(--text);
     font-size: 17px;
-    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
   }
 
-  .container { max-width: 1050px; margin: 0 auto; }
+  .container { max-width: 1050px; margin: 0 auto; background: transparent !important; }
+
+  .agenda-header {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+  }
+
+  .header-banner-img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(91, 75, 138, 0.1);
+    display: block;
+  }
 
   header {
     display: flex;
@@ -188,12 +75,17 @@ button:nth-child(odd) {
   }
 
   h1 {
-    color: #5B4B8A !important;
+    color: #4E456E !important;
+    -webkit-text-fill-color: #4E456E !important;
+    background: none !important;
+    text-shadow: 0 2px 0 #FFFFFF;
     margin: 0;
-    font-size: 1.85rem;
-    background: linear-gradient(90deg, var(--txt-red), var(--txt-orange), var(--txt-green), var(--txt-blue), var(--txt-purple));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  h2, h3 {
+    color: #3B6E7C !important;
   }
 
   .role-bar {
@@ -204,8 +96,8 @@ button:nth-child(odd) {
   }
 
   .role-badge {
-    padding: 6px 14px;
-    border-radius: 20px;
+    padding: 6px 16px;
+    border-radius: 999px;
     font-weight: 700;
     font-size: 0.92rem;
     background: var(--orange);
@@ -215,13 +107,15 @@ button:nth-child(odd) {
   .role-badge.teacher { background: var(--green); }
 
   button {
+    background-color: #C4E4FC;
     border: none;
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-size: 0.98rem;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 0.96rem;
     font-weight: 700;
     color: var(--dark-text);
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(91, 75, 138, 0.08);
     transition: transform 0.15s, opacity 0.15s;
   }
   button:hover { transform: translateY(-2px); opacity: 0.92; }
@@ -235,31 +129,31 @@ button:nth-child(odd) {
     gap: 10px;
     margin-bottom: 18px;
     background: var(--card);
-    padding: 12px 16px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 12px rgba(91, 75, 138, 0.05);
   }
 
   .class-tab {
-    padding: 9px 16px;
-    border-radius: 12px;
+    padding: 9px 18px;
+    border-radius: 999px;
     font-weight: 700;
-    opacity: 0.72;
+    opacity: 0.82;
   }
   .class-tab.active {
     opacity: 1;
-    outline: 3px solid var(--text);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    outline: 3px solid #5B4B8A;
   }
 
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 20px;
   }
-  .tab-btn { opacity: 0.75; font-size: 0.92rem; padding: 9px 14px; }
-  .tab-btn.active { opacity: 1; outline: 3px solid var(--text); }
+  .tab-btn { opacity: 0.88; font-size: 0.94rem; padding: 10px 18px; border-radius: 999px; }
+  .tab-btn.active { opacity: 1; outline: 3px solid #5B4B8A; }
   .c-red { background: var(--red); }
   .c-orange { background: var(--orange); }
   .c-yellow { background: var(--yellow); }
@@ -271,9 +165,10 @@ button:nth-child(odd) {
   .panel {
     display: none;
     background: var(--card);
-    padding: 22px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 22px;
+    border: 2.5px solid var(--border);
+    box-shadow: 0 4px 14px rgba(91, 75, 138, 0.06);
   }
   .panel.active { display: block; }
 
@@ -281,8 +176,8 @@ button:nth-child(odd) {
   input, select, textarea {
     background: var(--input-bg);
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
     padding: 10px 13px;
     font-size: 0.98rem;
   }
@@ -294,13 +189,13 @@ button:nth-child(odd) {
   .teacher-only-block { display: none; }
 
   .guest-banner {
-    background: var(--input-bg);
-    border: 1px dashed var(--blue);
-    color: var(--txt-blue);
-    padding: 10px 14px;
-    border-radius: 12px;
+    background: var(--card);
+    border: 2px dashed #CBB8F0;
+    color: #5B4B8A;
+    padding: 12px 16px;
+    border-radius: 16px;
     margin-bottom: 16px;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -314,8 +209,9 @@ button:nth-child(odd) {
     align-items: center;
     justify-content: space-between;
     background: var(--input-bg);
+    border: 1.5px solid #EBE3FA;
     padding: 13px 16px;
-    border-radius: 12px;
+    border-radius: 14px;
     margin-bottom: 10px;
     gap: 12px;
     flex-wrap: wrap;
@@ -324,8 +220,8 @@ button:nth-child(odd) {
 
   .tag {
     display: inline-block;
-    padding: 3px 9px;
-    border-radius: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 700;
     background: var(--purple);
@@ -342,33 +238,52 @@ button:nth-child(odd) {
   }
   .day-col {
     background: var(--input-bg);
+    border: 1.5px solid var(--border);
     padding: 12px;
-    border-radius: 12px;
+    border-radius: 14px;
     min-height: 140px;
   }
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    gap: 8px;
   }
   .cal-cell {
     background: var(--input-bg);
-    padding: 8px;
-    border-radius: 10px;
-    min-height: 76px;
-    font-size: 0.85rem;
+    border: 1.5px solid var(--border);
+    padding: 10px;
+    border-radius: 12px;
+    min-height: 85px;
+    font-size: 0.9rem;
   }
+  .cal-cell strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--txt-purple);
+  }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 58, 75, 0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .modal-backdrop.active {
+    display: flex;
+  }
+  .modal-box {
+    background: #FFFFFF;
+    padding: 24px;
+    border-radius: 22px;
+    border: 2.5px solid var(--border);
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(91, 75, 138, 0.15);
+  }
+</style>
 
-  .vault-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-  }
-  .vault-card {
-    background: var(--input-bg);
-    padding: 14px;
-    border-radius: 14px;
-<style>
   :root {
     --bg: #DDF2FD;
     --card: #FFFFFF;
