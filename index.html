@@ -1526,66 +1526,6 @@ button:nth-child(odd) {
     <span>© 2026 LavAnstrev</span>
   </div>
 </footer>
-  <!-- Firebase Cloud Auth & Real-Time Sync Bridge -->
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://gstatic.com";
-  import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBZBWNaePcBJ1w_mCv0miyhOi7PKu2o4YQ",
-    authDomain: "://firebaseapp.com",
-    projectId: "pastelschoolagenda",
-    storageBucket: "pastelschoolagenda.firebasestorage.app",
-    messagingSenderId: "876889989292",
-    appId: "1:876889989292:web:f71f8792e8f215915abf09"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const agendaRef = doc(db, "schoolAgenda", "mainData");
-
-  let isApplyingRemote = false;
-
-  // 1. Authenticate session securely with Firebase
-  signInAnonymously(auth).catch(err => console.warn("Firebase Auth:", err.message));
-
-  // 2. Wrap your existing save() function to also push to Firebase Cloud
-  if (typeof window.save === "function") {
-    const originalSave = window.save;
-    window.save = function () {
-      originalSave();
-      if (!isApplyingRemote && typeof state !== "undefined") {
-        setDoc(agendaRef, { payload: JSON.stringify(state), updatedAt: Date.now() })
-          .catch(err => console.warn("Cloud sync error:", err.message));
-      }
-    };
-  }
-
-  // 3. Listen for live updates from other devices (Teacher <-> Student sync)
-  onAuthStateChanged(auth, (user) => {
-    if (!user) return;
-    onSnapshot(agendaRef, (snap) => {
-      if (!snap.exists()) return;
-      const remoteData = snap.data();
-      if (!remoteData || !remoteData.payload) return;
-      try {
-        const parsed = JSON.parse(remoteData.payload);
-        if (typeof state !== "undefined" && JSON.stringify(state) !== remoteData.payload) {
-          isApplyingRemote = true;
-          Object.assign(state, parsed);
-          localStorage.setItem("pastelSchoolAgendaData", remoteData.payload);
-          if (typeof renderAll === "function") renderAll();
-          isApplyingRemote = false;
-        }
-      } catch (e) {
-        console.warn("Sync parse error:", e);
-        isApplyingRemote = false;
-      }
-    });
-  });
-</script>
   <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
