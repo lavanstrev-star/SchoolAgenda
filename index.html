@@ -1568,7 +1568,6 @@ button:nth-child(odd) {
 </div>
 
 <script type="module">
-<script type="module">
   // 1. Wire up modal open/close buttons FIRST so they always open immediately
   const pill = document.getElementById("lavCloudPill");
   const statusTxt = document.getElementById("lavCloudStatus");
@@ -1582,9 +1581,14 @@ button:nth-child(odd) {
   document.getElementById("lavCloseCloud").onclick = () => { modal.style.display = "none"; };
 
   // 2. Load Firebase SDKs using full unshortened URLs
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
-  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://gstatic.com";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBZBWNaePcBJ1w_mCv0miyhOi7PKu2o4YQ",
+    authDomain: "pastelschoolagenda.firebaseapp.com",
+
 
   const firebaseConfig = {
     apiKey: "AIzaSyBZBWNaePcBJ1w_mCv0miyhOi7PKu2o4YQ",
