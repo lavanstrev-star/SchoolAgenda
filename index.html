@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pastel Rainbow School Agenda (Teacher & Student Portals)</title>
+  <link rel="manifest" href="manifest.json">
+
   <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
   <link rel="manifest" href="manifest.json">
@@ -1724,6 +1726,11 @@ button:nth-child(odd) {
       activeTeacherUid = cred.user.uid;
       activeClassCode = code;
       isCloudTeacherOwner = true;
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+</script>
   <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
