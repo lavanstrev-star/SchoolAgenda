@@ -1,10 +1,11 @@
 {
   "name": "Pastel School Agenda by LavAnstrev",
   "short_name": "School Agenda",
-  "description": "Simple classroom agenda and task tracker for teachers and students by LavAnstrev.",
+  "description": "Classroom agenda, homework tracker, and teacher-student sync by LavAnstrev.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#DDF2FD",
   "theme_color": "#AEE2FF",
   "icons": [
@@ -12,7 +13,13 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
