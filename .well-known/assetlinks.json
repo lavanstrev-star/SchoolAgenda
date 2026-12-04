@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.lavanstrev_star.twa",
+        "sha256_cert_fingerprints": ["85:31:2E:7C:6C:95:A2:93:99:89:76:88:73:91:2C:73:19:05:F5:42:21:41:A8:7C:97:EF:08:E9:F7:6E:FD:A4"]
+      }
+    }]
