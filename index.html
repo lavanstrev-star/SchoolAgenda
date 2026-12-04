@@ -1568,6 +1568,20 @@ button:nth-child(odd) {
 </div>
 
 <script type="module">
+<script type="module">
+  // 1. Wire up modal open/close buttons FIRST so they always open immediately
+  const pill = document.getElementById("lavCloudPill");
+  const statusTxt = document.getElementById("lavCloudStatus");
+  const modal = document.getElementById("lavCloudModal");
+  const msgBox = document.getElementById("lavCloudMsg");
+  const activeBox = document.getElementById("lavActiveRoomBox");
+  const connectForms = document.getElementById("lavConnectForms");
+  const roomInfo = document.getElementById("lavRoomInfo");
+
+  pill.onclick = () => { msgBox.textContent = ""; modal.style.display = "flex"; };
+  document.getElementById("lavCloseCloud").onclick = () => { modal.style.display = "none"; };
+
+  // 2. Load Firebase SDKs using full unshortened URLs
   import { initializeApp } from "https://gstatic.com";
   import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
   import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://gstatic.com";
@@ -1585,22 +1599,11 @@ button:nth-child(odd) {
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  const pill = document.getElementById("lavCloudPill");
-  const statusTxt = document.getElementById("lavCloudStatus");
-  const modal = document.getElementById("lavCloudModal");
-  const msgBox = document.getElementById("lavCloudMsg");
-  const activeBox = document.getElementById("lavActiveRoomBox");
-  const connectForms = document.getElementById("lavConnectForms");
-  const roomInfo = document.getElementById("lavRoomInfo");
-
   let unsubRoom = null;
   let isApplyingRemote = false;
   let activeTeacherUid = localStorage.getItem("lavTeacherUid") || null;
   let activeClassCode = localStorage.getItem("lavClassCode") || null;
   let isCloudTeacherOwner = false;
-
-  pill.onclick = () => { msgBox.textContent = ""; modal.style.display = "flex"; };
-  document.getElementById("lavCloseCloud").onclick = () => { modal.style.display = "none"; };
 
   function genCode() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -1644,7 +1647,6 @@ button:nth-child(odd) {
     });
   }
 
-  // Wrap existing save() so ONLY the verified Teacher owner pushes edits to their private classroom
   if (typeof window.save === "function") {
     const originalSave = window.save;
     window.save = function () {
@@ -1659,7 +1661,6 @@ button:nth-child(odd) {
     };
   }
 
-  // Student Join by Class Code
   document.getElementById("lavJoinCodeBtn").onclick = async () => {
     msgBox.textContent = "";
     const code = document.getElementById("lavJoinCodeInput").value.trim().toUpperCase();
@@ -1679,7 +1680,6 @@ button:nth-child(odd) {
     } catch (e) { msgBox.textContent = e.message; }
   };
 
-  // Teacher Register
   document.getElementById("lavTeacherRegBtn").onclick = async () => {
     msgBox.textContent = "";
     const email = document.getElementById("lavTeacherEmail").value.trim();
@@ -1704,7 +1704,6 @@ button:nth-child(odd) {
     } catch (e) { msgBox.textContent = e.message; }
   };
 
-  // Teacher Sign In
   document.getElementById("lavTeacherLoginBtn").onclick = async () => {
     msgBox.textContent = "";
     const email = document.getElementById("lavTeacherEmail").value.trim();
@@ -1725,11 +1724,44 @@ button:nth-child(odd) {
       activeTeacherUid = cred.user.uid;
       activeClassCode = code;
       isCloudTeacherOwner = true;
-  <script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  }
+      localStorage.setItem("lavTeacherUid", activeTeacherUid);
+      localStorage.setItem("lavClassCode", activeClassCode);
+      subscribeToClassroom(activeTeacherUid);
+      updateCloudUI();
+    } catch (e) { msgBox.textContent = e.message; }
+  };
+
+  document.getElementById("lavLeaveRoomBtn").onclick = async () => {
+    if (unsubRoom) unsubRoom();
+    activeTeacherUid = null;
+    activeClassCode = null;
+    isCloudTeacherOwner = false;
+    localStorage.removeItem("lavTeacherUid");
+    localStorage.removeItem("lavClassCode");
+    if (auth.currentUser && !auth.currentUser.isAnonymous) await signOut(auth);
+    updateCloudUI();
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user && !user.isAnonymous) {
+      activeTeacherUid = user.uid;
+      isCloudTeacherOwner = true;
+      const roomSnap = await getDoc(doc(db, "classrooms", user.uid));
+      if (roomSnap.exists() && roomSnap.data().classCode) {
+        activeClassCode = roomSnap.data().classCode;
+        localStorage.setItem("lavTeacherUid", activeTeacherUid);
+        localStorage.setItem("lavClassCode", activeClassCode);
+      }
+      subscribeToClassroom(user.uid);
+    } else if (activeTeacherUid && activeClassCode) {
+      if (!user) await signInAnonymously(auth).catch(() => {});
+      isCloudTeacherOwner = false;
+      subscribeToClassroom(activeTeacherUid);
+    }
+    updateCloudUI();
+  });
 </script>
+  
   <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
