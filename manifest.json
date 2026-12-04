@@ -1,4 +1,5 @@
 {
+  "id": "/SchoolAgenda/",
   "name": "Pastel School Agenda by LavAnstrev",
   "short_name": "School Agenda",
   "description": "Classroom agenda, homework tracker, and teacher-student sync by LavAnstrev.",
@@ -9,6 +10,12 @@
   "background_color": "#DDF2FD",
   "theme_color": "#AEE2FF",
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
