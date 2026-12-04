@@ -1526,6 +1526,204 @@ button:nth-child(odd) {
     <span>© 2026 LavAnstrev</span>
   </div>
 </footer>
+  <!-- Multi-School Firebase Auth & Class Code Sync -->
+<div id="lavCloudPill" style="position:fixed; bottom:18px; right:18px; z-index:9998; background:#2B4C7E; color:#fff; padding:10px 16px; border-radius:999px; font-size:0.86rem; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,0.22); cursor:pointer; display:flex; align-items:center; gap:8px;">
+  <span>🏫</span><span id="lavCloudStatus">Connect School Cloud</span>
+</div>
+
+<div id="lavCloudModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; justify-content:center; align-items:center; padding:16px;">
+  <div style="background:var(--card, #ffffff); color:var(--text, #1f1f29); border:2px solid #B5E2FA; border-radius:18px; max-width:420px; width:100%; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,0.25);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color:#2B4C7E;">🏫 Multi-School Cloud Sync</h3>
+      <button id="lavCloseCloud" style="padding:4px 10px; border-radius:10px; background:#ffb3ba;">✕</button>
+    </div>
+
+    <div id="lavActiveRoomBox" style="display:none; background:#E6F6FF; color:#1E3A5F; padding:12px; border-radius:12px; margin-bottom:14px; font-size:0.9rem;">
+      <div id="lavRoomInfo" style="font-weight:700; margin-bottom:8px;"></div>
+      <button id="lavLeaveRoomBtn" style="background:#ffb3ba; padding:6px 12px; font-size:0.84rem;">Disconnect / Switch School</button>
+    </div>
+
+    <div id="lavConnectForms">
+      <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #dcdce8;">
+        <div style="font-weight:700; margin-bottom:6px; color:#1a5c9e;">👩‍🎓 Student: Join Your Teacher's Class</div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="lavJoinCodeInput" placeholder="Enter 6-letter Class Code" maxlength="8" style="text-transform:uppercase; flex:1;">
+          <button id="lavJoinCodeBtn" style="background:#bae1ff;">Join</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight:700; margin-bottom:6px; color:#187a3d;">👩‍🏫 Teacher: Private School Account</div>
+        <input type="email" id="lavTeacherEmail" placeholder="Teacher Email" style="width:100%; margin-bottom:8px;">
+        <input type="password" id="lavTeacherPass" placeholder="Password (min 6 chars)" style="width:100%; margin-bottom:10px;">
+        <div style="display:flex; gap:8px;">
+          <button id="lavTeacherLoginBtn" style="flex:1; background:#baffc9;">Sign In</button>
+          <button id="lavTeacherRegBtn" style="flex:1; background:#ffdfba;">Create Account</button>
+        </div>
+      </div>
+    </div>
+    <div id="lavCloudMsg" style="margin-top:10px; font-size:0.85rem; color:#b83244; font-weight:600;"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBZBWNaePcBJ1w_mCv0miyhOi7PKu2o4YQ",
+    authDomain: "https://firebaseapp.com",
+    projectId: "pastelschoolagenda",
+    storageBucket: "pastelschoolagenda.firebasestorage.app",
+    messagingSenderId: "876889989292",
+    appId: "1:876889989292:web:f71f8792e8f215915abf09"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const pill = document.getElementById("lavCloudPill");
+  const statusTxt = document.getElementById("lavCloudStatus");
+  const modal = document.getElementById("lavCloudModal");
+  const msgBox = document.getElementById("lavCloudMsg");
+  const activeBox = document.getElementById("lavActiveRoomBox");
+  const connectForms = document.getElementById("lavConnectForms");
+  const roomInfo = document.getElementById("lavRoomInfo");
+
+  let unsubRoom = null;
+  let isApplyingRemote = false;
+  let activeTeacherUid = localStorage.getItem("lavTeacherUid") || null;
+  let activeClassCode = localStorage.getItem("lavClassCode") || null;
+  let isCloudTeacherOwner = false;
+
+  pill.onclick = () => { msgBox.textContent = ""; modal.style.display = "flex"; };
+  document.getElementById("lavCloseCloud").onclick = () => { modal.style.display = "none"; };
+
+  function genCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function updateCloudUI() {
+    if (activeTeacherUid && activeClassCode) {
+      statusTxt.textContent = isCloudTeacherOwner ? `Teacher Code: ${activeClassCode}` : `Class: ${activeClassCode}`;
+      activeBox.style.display = "block";
+      connectForms.style.display = "none";
+      roomInfo.textContent = isCloudTeacherOwner
+        ? `✅ Syncing live! Share Class Code "${activeClassCode}" with your students.`
+        : `✅ Connected to Class Code "${activeClassCode}" (Read/Sync Mode).`;
+    } else {
+      statusTxt.textContent = "Connect School Cloud";
+      activeBox.style.display = "none";
+      connectForms.style.display = "block";
+    }
+  }
+
+  function subscribeToClassroom(teacherUid) {
+    if (unsubRoom) unsubRoom();
+    const roomRef = doc(db, "classrooms", teacherUid);
+    unsubRoom = onSnapshot(roomRef, (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      if (!data || !data.payload) return;
+      try {
+        const parsed = JSON.parse(data.payload);
+        if (typeof state !== "undefined" && JSON.stringify(state) !== data.payload) {
+          isApplyingRemote = true;
+          Object.assign(state, parsed);
+          localStorage.setItem("pastelSchoolAgendaData", data.payload);
+          if (typeof renderAll === "function") renderAll();
+          isApplyingRemote = false;
+        }
+      } catch (e) { isApplyingRemote = false; }
+    });
+  }
+
+  // Wrap existing save() so ONLY the verified Teacher owner pushes edits to their private classroom
+  if (typeof window.save === "function") {
+    const originalSave = window.save;
+    window.save = function () {
+      originalSave();
+      if (!isApplyingRemote && isCloudTeacherOwner && activeTeacherUid && typeof state !== "undefined") {
+        setDoc(doc(db, "classrooms", activeTeacherUid), {
+          payload: JSON.stringify(state),
+          classCode: activeClassCode,
+          updatedAt: Date.now()
+        }).catch(err => console.warn("Sync error:", err.message));
+      }
+    };
+  }
+
+  // Student Join by Class Code
+  document.getElementById("lavJoinCodeBtn").onclick = async () => {
+    msgBox.textContent = "";
+    const code = document.getElementById("lavJoinCodeInput").value.trim().toUpperCase();
+    if (code.length < 4) { msgBox.textContent = "Please enter a valid Class Code."; return; }
+    try {
+      if (!auth.currentUser) await signInAnonymously(auth);
+      const codeSnap = await getDoc(doc(db, "classCodes", code));
+      if (!codeSnap.exists()) { msgBox.textContent = "Class Code not found. Check with your teacher."; return; }
+      activeTeacherUid = codeSnap.data().teacherUid;
+      activeClassCode = code;
+      isCloudTeacherOwner = false;
+      localStorage.setItem("lavTeacherUid", activeTeacherUid);
+      localStorage.setItem("lavClassCode", activeClassCode);
+      subscribeToClassroom(activeTeacherUid);
+      updateCloudUI();
+      modal.style.display = "none";
+    } catch (e) { msgBox.textContent = e.message; }
+  };
+
+  // Teacher Register
+  document.getElementById("lavTeacherRegBtn").onclick = async () => {
+    msgBox.textContent = "";
+    const email = document.getElementById("lavTeacherEmail").value.trim();
+    const pass = document.getElementById("lavTeacherPass").value;
+    if (!email || pass.length < 6) { msgBox.textContent = "Enter a valid email and 6+ character password."; return; }
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const code = genCode();
+      await setDoc(doc(db, "classCodes", code), { teacherUid: cred.user.uid, createdAt: Date.now() });
+      await setDoc(doc(db, "classrooms", cred.user.uid), {
+        classCode: code,
+        payload: typeof state !== "undefined" ? JSON.stringify(state) : "{}",
+        updatedAt: Date.now()
+      });
+      activeTeacherUid = cred.user.uid;
+      activeClassCode = code;
+      isCloudTeacherOwner = true;
+      localStorage.setItem("lavTeacherUid", activeTeacherUid);
+      localStorage.setItem("lavClassCode", activeClassCode);
+      subscribeToClassroom(activeTeacherUid);
+      updateCloudUI();
+    } catch (e) { msgBox.textContent = e.message; }
+  };
+
+  // Teacher Sign In
+  document.getElementById("lavTeacherLoginBtn").onclick = async () => {
+    msgBox.textContent = "";
+    const email = document.getElementById("lavTeacherEmail").value.trim();
+    const pass = document.getElementById("lavTeacherPass").value;
+    if (!email || !pass) { msgBox.textContent = "Enter your teacher email and password."; return; }
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      const roomSnap = await getDoc(doc(db, "classrooms", cred.user.uid));
+      let code = roomSnap.exists() && roomSnap.data().classCode ? roomSnap.data().classCode : genCode();
+      if (!roomSnap.exists()) {
+        await setDoc(doc(db, "classCodes", code), { teacherUid: cred.user.uid, createdAt: Date.now() });
+        await setDoc(doc(db, "classrooms", cred.user.uid), {
+          classCode: code,
+          payload: typeof state !== "undefined" ? JSON.stringify(state) : "{}",
+          updatedAt: Date.now()
+        });
+      }
+      activeTeacherUid = cred.user.uid;
+      activeClassCode = code;
+      isCloudTeacherOwner = true;
   <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
